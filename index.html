@@ -1,0 +1,307 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 EtchSlop contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171a17"><title>EtchSlop — Pattern studio</title>
+<style>
+:root{color-scheme:dark;--bg:#171a17;--panel:#20241f;--line:#363d35;--muted:#a3ac9e;--ink:#e9eee4;--accent:#bbdd93;--paper:#e6ebdf}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}button,input,select{font:inherit}button,select,input[type=number]{color:inherit;background:#2a3029;border:1px solid var(--line);border-radius:7px}button{cursor:pointer;padding:8px 12px}button:hover{border-color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button.active{background:var(--accent);color:#192217;border-color:var(--accent)}button.primary{background:var(--accent);color:#192217;font-weight:700;border:0}button:disabled{opacity:.4;cursor:not-allowed}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.mark{display:grid;grid-template-columns:repeat(3,6px);gap:2px;transform:rotate(-10deg)}.mark i{width:6px;height:6px;background:var(--accent);border-radius:3px}.mark i:nth-child(5){border-radius:1px}.brand strong{font-size:21px;letter-spacing:-1px}.brand small{color:var(--muted);font-size:11px;margin-left:8px}.actions{display:flex;gap:7px;flex-wrap:wrap}.layout{display:grid;grid-template-columns:320px minmax(0,1fr);min-height:calc(100vh - 70px)}aside{border-right:1px solid var(--line);background:var(--panel);padding:16px;max-height:calc(100vh - 70px);overflow:auto}.section{border-bottom:1px solid var(--line);padding:0 0 17px;margin:0 0 17px}.section:last-child{border:0;margin:0}.section h2{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-weight:650}.segments{display:flex;gap:4px}.segments button{flex:1;font-size:12px}.field{margin-top:12px}.field label,.row-label{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#d4dbd0;font-size:12px}.field output{color:var(--accent);font-variant-numeric:tabular-nums}.field input[type=range]{width:100%;margin:7px 0 0;accent-color:var(--accent);height:14px;cursor:pointer}.field input[type=number],select{width:100%;padding:7px 9px;margin-top:4px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{font-size:11px;color:var(--muted);margin:8px 0 0}.check{display:flex;align-items:center;gap:8px;font-size:12px;margin-top:11px;color:#d4dbd0}.check input{accent-color:var(--accent)}.patterns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pattern{padding:6px 4px 5px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;white-space:nowrap}.pattern svg{width:100%;height:47px;background:#dce5d3;color:#20241f;border-radius:4px}.pattern.active{background:#394b33;color:var(--accent);outline:1px solid var(--accent);border-color:transparent}.stage{min-width:0;display:flex;flex-direction:column;padding:20px 26px 16px;gap:13px}.stagehead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.stagehead h1{font-size:23px;font-weight:500;letter-spacing:-.8px;margin:0}.stagehead p{margin:2px 0 0;color:var(--muted);font-size:12px}.stagehead .segments{min-width:210px}.workarea{position:relative;background:#101310;border:1px solid var(--line);border-radius:11px;display:flex;justify-content:center;align-items:center;min-height:460px;height:calc(100vh - 220px);overflow:hidden;padding:40px; background-image:radial-gradient(#333a32 0.7px, transparent 0.7px);background-size:18px 18px}.sheet{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 auto;max-width:100%;max-height:100%;box-shadow:0 12px 45px #0008;background:var(--paper)}.sheet svg{display:block;width:100%;height:100%;overflow:hidden}.size-x,.size-y{position:absolute;color:#c0c9ba;font-size:11px;white-space:nowrap;pointer-events:none}.size-x{top:-24px;left:0;right:0;text-align:center;border-bottom:1px solid #64705f}.size-y{left:-27px;top:50%;transform:translate(-50%,-50%) rotate(-90deg)}.guide{position:absolute;inset:0;pointer-events:none}.guide rect{fill:none;stroke:#71945a;stroke-width:1;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}.guide line{stroke:#71945a;stroke-width:1;vector-effect:non-scaling-stroke}.corner{position:absolute;top:12px;left:14px;color:#a4b19e;font-size:10px;letter-spacing:1.2px;text-transform:uppercase}.bottle{width:100%;height:100%;object-fit:contain;display:none}.bottle-controls{display:none;align-items:center;gap:10px;font-size:12px;color:var(--muted)}.bottle-controls input{accent-color:var(--accent);width:150px}.foot{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:11px}.stats{display:flex;gap:14px;flex-wrap:wrap}.stats b{font-weight:600;color:var(--ink)}.status{color:var(--accent)}.exportbox{display:grid;grid-template-columns:1fr 1fr;gap:6px}.toast{position:fixed;bottom:18px;right:18px;z-index:10;padding:10px 16px;background:#dcebd1;color:#182416;border-radius:7px;box-shadow:0 4px 20px #0005;max-width:90%;display:none}.hidden,[hidden]{display:none!important}dialog{max-width:500px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}dialog::backdrop{background:#000a}dialog h2{margin-top:0}dialog p{color:#c7cfc2}dialog code{color:var(--accent)}a{color:var(--accent)}@media(max-width:800px){.layout{grid-template-columns:1fr}aside{max-height:none;border-right:0;border-top:1px solid var(--line);order:2}.stage{padding:14px;order:1}.workarea{height:52vh;min-height:300px;padding:32px}.brand small{display:none}header{padding:12px}.actions button{font-size:12px}.patterns{grid-template-columns:repeat(3,1fr)}.pattern svg{height:56px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+.patterns{max-height:310px;overflow:auto;padding:2px;grid-template-columns:repeat(3,minmax(0,1fr))}.pattern{white-space:normal;line-height:1.15;min-height:72px}.pattern[hidden],.check[hidden]{display:none}.pattern span{text-align:center}.field input[type=search]{width:100%;padding:8px;color:var(--ink);background:#2a3029;border:1px solid var(--line);border-radius:7px;margin-bottom:8px}details{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer;color:var(--accent);font-size:12px}.sheet.negative{background:#101310}.sheet.negative #preview{filter:invert(1)}.field input:disabled{opacity:.35}.brand small::after{content:' / v2.2'}.bottle{flex:1;min-width:0;min-height:0;width:100%;height:100%;object-fit:fill;touch-action:pan-y;cursor:grab}.bottle.dragging{cursor:grabbing;touch-action:none}.bottle-controls{flex-wrap:wrap;gap:8px 12px}.bottle-controls label{display:flex;align-items:center;gap:6px}.bottle-controls input[type=range]{width:110px}.bottle-controls button{font-size:11px;padding:5px 8px}.bottle-controls input[type=checkbox]{width:auto}.bottle-controls output{min-width:32px;font-variant-numeric:tabular-nums}.bottle-controls .wrap-note{font-size:11px;color:var(--muted)}
+</style></head>
+<body><header><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><strong>EtchSlop</strong><small>OPEN PATTERN STUDIO / 01</small></div><div class="actions"><button id="help">Guide</button><button id="reset">Reset</button><button id="load">Open project</button><button id="save">Save project</button><button class="primary" id="svgTop">↓ Export SVG</button><input hidden type="file" id="file" accept=".json,application/json"></div></header>
+<div class="layout"><aside>
+<section class="section"><h2>01 / Workpiece</h2><div class="segments" id="modes"><button data-mode="tile" class="active">▦ Tile / flat</button><button data-mode="cylinder">◉ Cylinder</button></div><div id="tileFields" class="pair"></div><div id="cylFields" hidden></div><div id="marginFields"></div><p class="hint" id="dimHint"></p></section>
+<section class="section"><h2>02 / Pattern library</h2><div class="patterns" id="patterns"></div><p class="hint">Choose a style to load its geometry preset. Workpiece dimensions stay unchanged.</p><div class="field"><label for="seed">Variation seed</label><div class="pair"><input id="seed" type="number" min="0" max="999999" step="1" value="42"><button id="random" style="margin-top:4px">⤨ Shuffle</button></div></div></section>
+<section class="section"><h2>03 / Geometry</h2><div id="geoFields"></div><p class="hint" id="patternHint"></p></section>
+<section class="section"><h2>04 / Engraving</h2><div class="segments" id="styles"><button data-style="fill" class="active">Fill</button><button data-style="outline">Outline</button></div><div id="strokeField"></div><label class="check"><input type="checkbox" id="guides" checked> Show printable-area guides (preview only)</label><p class="hint">Black artwork only is exported. Stroke width applies to outline and open-path styles. Set processing in your laser software.</p></section>
+<section class="section"><h2>05 / Export</h2><div class="exportbox"><button class="primary" id="svg">SVG vector</button><button id="png">PNG raster</button></div><div class="field"><label for="dpi">PNG resolution</label><select id="dpi"><option>150</option><option selected>300</option><option>600</option></select></div><p class="hint">SVG uses millimeters. PNG includes physical DPI metadata. No preview guides or background are exported in SVG.</p></section>
+</aside><main class="stage"><div class="stagehead"><div><h1 id="title">Warp grid</h1><p id="subtitle">Flat workpiece · live geometry</p></div><div class="segments" id="views"><button data-view="flat" class="active">Flat layout</button><button data-view="bottle" id="viewBottle" disabled>3D wrap</button></div></div><div class="workarea" id="work"><span class="corner" id="corner">01 / Actual-size artwork</span><div id="sheet" class="sheet"><div class="size-x" id="sizeX"></div><div class="size-y" id="sizeY"></div><svg id="preview" xmlns="http://www.w3.org/2000/svg" aria-label="Pattern preview"></svg><svg id="guide" class="guide" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg></div><canvas id="bottle" class="bottle" width="900" height="800" aria-label="Curved cylindrical wrap preview. Drag left or right to rotate."></canvas></div><div class="bottle-controls" id="bottleControls"><label for="angle">Rotate <input type="range" id="angle" min="0" max="360" value="0"><output id="angleValue">0°</output></label><label for="tilt">Tilt <input type="range" id="tilt" min="0" max="35" value="14"><output id="tiltValue">14°</output></label><button id="showSeam" title="Rotate the left/right artwork join to face you">Show seam</button><button id="frontView">Front</button><label><input type="checkbox" id="showCap" checked> Bottle cap</label><span class="wrap-note">Drag to rotate · straight-sided body</span></div><div class="foot"><div class="stats"><span>Surface <b id="surface"></b></span><span>Artwork <b id="art"></b></span><span>Elements <b id="count"></b></span></div><span class="status" id="status" role="status">Ready · local only</span></div></main></div>
+<dialog id="guideDialog"><h2>From pattern to laser</h2><p><b>Tile:</b> enter the measured width and height. Edge margin is applied to all four sides.</p><p><b>Cylinder:</b> enter the diameter or measured circumference of the straight engraving band. The flat SVG width equals the circumference; seam gap is centered on the left/right join. Top and bottom margins are inside the entered band. Drag the preview or use the rotation slider to inspect the full wrap. Show seam centers the artwork join; Front places the seam behind the cylinder. Tilt changes the viewing angle only.</p><p><b>Export:</b> import the SVG into your laser software at original size and check the dimensions. Set fill or line mode, power, speed, and rotary calibration there. SVG has no machine instructions or background. PNG is opaque black-on-white.</p><p>Check material compatibility, use extraction and eye protection as specified by your laser manufacturer, and test on scrap. Do not engrave unknown coatings or PVC. Curved shoulders and tapered objects are not compensated.</p><p>Projects are stored locally in your browser; use Save project to keep a portable JSON copy. No network connection required.</p><button id="closeHelp" class="primary">Got it</button></dialog><div class="toast" id="toast" role="status"></div>
+<script>
+'use strict';
+// EtchSlop — original procedural pattern implementation. MIT license.
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg', clamp=(n,a,b)=>Math.min(b,Math.max(a,n)), fmt=n=>Number(n.toFixed(4)).toString(), mm=n=>Number(n.toFixed(2)).toString();
+const defaults={mode:'tile',width:100,height:100,diameter:75,circumference:Math.PI*75,measure:'diameter',band:150,margin:3,endMargin:3,seam:2,pattern:'warp',cols:9,rows:9,linked:true,gap:1,ratio:.55,round:100,rotation:0,repx:1,repy:1,seed:42,style:'fill',stroke:.35,guides:true,dpi:300,ratioY:1,linkRatio:true,focusX:0,focusY:0,sizeX:100,sizeY:100,gapY:0,twist:0,jitter:0,variation:0,phase:0,detail:5,amplitude:50,mirror:false,joined:false,negative:false,stagger:0,gradient:0,coverage:100,skew:0,lineMorph:0,deform:0,deformType:'none'};
+const names={warp:'Warp grid',truchet:'Truchet',dots:'Dot matrix',hex:'Hex dots',diamond:'Diamonds',lines:'Morph lines',petal:'Petals',brick:'Brick',honey:'Honeycomb',triangle:'Triangles',star:'Starburst',cross:'Crosses',rosette:'Rose curves',maze:'Maze tiles',weave:'Basket weave',topo:'Contour lines',checker:'Checkerboard',herring:'Herringbone',voronoi:'Voronoi cells',islamic:'Eight-point stars',knot:'Celtic loops',squircle:'Superellipses',ripple:'Ripple diamonds',pcbfill:'Circuit board field'};
+const openStyles=new Set(['truchet','lines','maze','weave','topo','knot','ripple','pcbfill']);
+const joinedStyles=new Set(['truchet','lines','brick','hex']);
+const hints={warp:'Ratio below 1 grows toward the center; above 1 grows toward the edges. Reverse swaps  r  with  1/r.',voronoi:'Seeded nearest-site polygons. Detail changes the number of sites per tile; the seed changes site positions and amplitude changes cell separation.',truchet:'Quarter-circle paths. Enable classic seamless layout for edge-connected curves.',lines:'A single line-pattern mode. Use Line morph to blend from sine to chevron to squarer waveforms, then apply a Deform type for secondary warping.',rosette:'Detail controls lobe count; amplitude changes petal depth.',honey:'True hexagonal grid. Size, gap, stagger and transforms are reworked for hex packing.',triangle:'Equilateral triangles on a true hexagonal grid.',topo:'Nested irregular contour curves; phase changes the orientation of the terrain.',pcbfill:'Full-area unwarped circuit artwork. Grid controls set routing density; detail and amplitude change branching and pad size.'};
+let s={...defaults},view='flat',angle=0,tilt=14,geometry=null,texture=null,textureVersion=0,toastTimer,renderPending=false,wrapPending=false;
+const numericLimits={width:[10,2000],height:[10,2000],diameter:[10,500],circumference:[Math.PI*10,Math.PI*500],band:[10,1000],margin:[0,100],endMargin:[0,100],seam:[0,100],cols:[1,35],rows:[1,35],gap:[0,20],ratio:[.25,4],ratioY:[.25,4],focusX:[-100,100],focusY:[-100,100],sizeX:[5,100],sizeY:[5,100],gapY:[-20,20],twist:[-180,180],jitter:[0,100],variation:[0,100],phase:[0,360],detail:[1,12],amplitude:[0,100],stagger:[-100,100],gradient:[-100,100],coverage:[5,100],skew:[-45,45],round:[0,100],rotation:[-180,180],repx:[1,8],repy:[1,8],seed:[0,999999],stroke:[.05,5],lineMorph:[0,100],deform:[0,100]};
+const integers=new Set(['cols','rows','round','rotation','repx','repy','seed','detail']);
+function clean(obj){const out={...defaults};for(const [k,[a,b]] of Object.entries(numericLimits)){if(typeof obj[k]==='number'&&Number.isFinite(obj[k]))out[k]=integers.has(k)?Math.round(clamp(obj[k],a,b)):clamp(obj[k],a,b)}for(const [k,valid] of Object.entries({mode:['tile','cylinder'],measure:['diameter','circumference'],pattern:Object.keys(names),style:['fill','outline'],dpi:[150,300,600],deformType:['none','pinch','bulge','wave','twist']})){if(valid.includes(obj[k]))out[k]=obj[k]}for(const k of ['linked','guides','linkRatio','mirror','joined','negative'])if(typeof obj[k]==='boolean')out[k]=obj[k];if(out.linked)out.rows=out.cols;if(!('ratioY' in obj)&&out.pattern!=='warp')out.ratio=1;if(out.linkRatio)out.ratioY=out.ratio;return out}
+try{const cached=localStorage.getItem('etchslop-v1')??localStorage.getItem('etchgrid-v1');if(cached)s=clean(JSON.parse(cached))}catch(e){}
+function set(k,v){if(k in numericLimits){if(!Number.isFinite(v))return;const [a,b]=numericLimits[k];v=clamp(v,a,b);if(integers.has(k))v=Math.round(v)}s[k]=v;if(k==='ratio'&&s.linkRatio)s.ratioY=v;if(k==='linkRatio'&&v)s.ratioY=s.ratio;if(k==='cols'&&s.linked)s.rows=v;if(k==='linked'&&v)s.rows=s.cols;if(k==='mode'&&v==='tile')view='flat';if(k==='diameter')s.circumference=v*Math.PI;if(k==='circumference')s.diameter=v/Math.PI;if(k==='measure'){if(v==='diameter')s.diameter=s.circumference/Math.PI;else s.circumference=s.diameter*Math.PI}sync();schedule()}
+function field(parent,k,label,range=false,step=1,suffix=''){let wrap=document.createElement('div');wrap.className='field';wrap.dataset.field=k;const [a,b]=numericLimits[k];wrap.innerHTML=`<label for="f-${k}">${label}${range?`<output id="o-${k}"></output>`:''}</label><input id="f-${k}" type="${range?'range':'number'}" min="${a}" max="${b}" step="${step}" ${range?'':'inputmode="decimal"'}>`;$(parent).append(wrap);let input=$('f-'+k);input.dataset.suffix=suffix;input.addEventListener(range?'input':'change',()=>{if(input.value.trim()!=='')set(k,Number(input.value));else sync()})}
+field('tileFields','width','Width · mm',false,.1);field('tileFields','height','Height · mm',false,.1);
+$('cylFields').innerHTML='<div class="field"><label for="measure">Measure by</label><select id="measure"><option value="diameter">Diameter</option><option value="circumference">Circumference (tape)</option></select></div><div class="pair" id="cylPair"></div>';
+field('cylPair','diameter','Diameter · mm',false,.1);field('cylPair','circumference','Circumf. · mm',false,.1);field('cylPair','band','Band height · mm',false,.1);field('cylFields','seam','Total seam gap · mm',true,.1,' mm');field('marginFields','margin','Edge margin · mm',true,.1,' mm');field('marginFields','endMargin','End margin · mm',true,.1,' mm');
+$('geoFields').innerHTML='<label class="check"><input type="checkbox" id="linked"> Link columns and rows</label><div class="pair" id="gridPair"></div>';
+field('gridPair','cols','Columns',true);field('gridPair','rows','Rows',true);field('geoFields','gap','Cell gap',true,.1,' mm');field('geoFields','ratio','Warp ratio X · 1 = even',true,.01);$('geoFields').insertAdjacentHTML('beforeend','<div class="pair"><button id="reverseRatio">⇄ Reverse ratio</button><button id="uniformRatio">Uniform (1)</button></div><label class="check"><input type="checkbox" id="linkRatio"> Link X/Y warp</label>');field('geoFields','ratioY','Warp ratio Y',true,.01);field('geoFields','round','Roundness',true,1,'%');field('geoFields','rotation','Cell rotation',true,1,'°');$('geoFields').insertAdjacentHTML('beforeend','<div class="pair" id="repPair"></div>');field('repPair','repx','Repeat X',true);field('repPair','repy','Repeat Y',true);field('strokeField','stroke','Line width',true,.05,' mm');
+
+$('geoFields').insertAdjacentHTML('beforeend','<details><summary>Advanced geometry</summary><div id="advanced"></div></details><label class="check"><input type="checkbox" id="mirror"> Mirror alternate motifs</label><label class="check" id="joinedLabel"><input type="checkbox" id="joined"> Classic seamless layout</label><p class="hint" id="joinedHint"></p>');
+for(const [k,l,step,suf] of [['focusX','Warp focus X',1,'%'],['focusY','Warp focus Y',1,'%'],['sizeX','Motif width',1,'%'],['sizeY','Motif height',1,'%'],['gapY','Extra vertical gap',.1,' mm'],['twist','Alternating rotation',1,'°'],['jitter','Position jitter',1,'%'],['variation','Random size variation',1,'%'],['phase','Motif phase',1,'°'],['detail','Detail / complexity',1,''],['amplitude','Amplitude / depth',1,'%'],['lineMorph','Line morph',1,'%'],['deform','Deform strength',1,'%'],['stagger','Row stagger',1,'%'],['gradient','Center-to-edge motif scale',1,'%'],['coverage','Motif coverage',1,'%'],['skew','Shear / skew',1,'°']])field('advanced',k,l,true,step,suf);$('advanced').insertAdjacentHTML('beforeend','<div class="field" data-field="deformType"><label for="deformType">Deform type</label><select id="deformType"><option value="none">None</option><option value="pinch">Pinch</option><option value="bulge">Bulge</option><option value="wave">Wave</option><option value="twist">Twist</option></select></div>');
+$('strokeField').insertAdjacentHTML('afterend','<label class="check"><input type="checkbox" id="negative"> Dark preview (display only)</label>');
+$('reverseRatio').onclick=()=>{s.ratio=clamp(1/s.ratio,.25,4);s.ratioY=s.linkRatio?s.ratio:clamp(1/s.ratioY,.25,4);sync();schedule()};$('uniformRatio').onclick=()=>{s.ratio=s.ratioY=1;sync();schedule()};
+$('patterns').insertAdjacentHTML('beforebegin','<div class="field"><input id="patternSearch" type="search" placeholder="Search 24 patterns…" aria-label="Search pattern library"></div>');
+$('patternSearch').oninput=e=>document.querySelectorAll('.pattern').forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(e.target.value.toLowerCase()));
+$('patterns').insertAdjacentHTML('afterend','<div class="pair" style="margin-top:8px"><button id="styleReset">Reset geometry</button><button id="randomStyle">Randomize design</button></div>');
+const sharpStyles=new Set(['diamond','honey','triangle','star','cross','checker','herring','islamic','ripple','voronoi']);
+const detailStyles=new Set(['lines','star','rosette','maze','weave','topo','voronoi','ripple','pcbfill']);
+const amplitudeStyles=new Set(['lines','petal','rosette','star','islamic','cross','topo','herring','voronoi','squircle','pcbfill']);
+const roundStyles=new Set(['warp','dots','hex','brick','diamond','triangle','honey','star','islamic','cross','checker','herring','ripple','voronoi','squircle']);
+function styleDefaults(k){return {ratio:k==='warp'?.55:1,ratioY:k==='warp'?.55:1,round:sharpStyles.has(k)?(k==='voronoi'?15:0):100,detail:k==='rosette'?7:['ripple','topo','pcbfill'].includes(k)?4:5,style:k==='pcbfill'?'outline':'fill',cols:k==='voronoi'?3:k==='pcbfill'?10:9,rows:k==='voronoi'?3:k==='pcbfill'?10:9,stagger:['brick','hex','honey','triangle'].includes(k)?50:0,gap:k==='warp'?1:1}}
+function preset(k){for(const key of ['cols','rows','linked','gap','gapY','ratio','ratioY','linkRatio','round','rotation','repx','repy','focusX','focusY','sizeX','sizeY','twist','jitter','variation','phase','detail','amplitude','mirror','joined','stroke','stagger','gradient','coverage','skew','lineMorph','deform'])s[key]=defaults[key];Object.assign(s,styleDefaults(k));s.linkRatio=true;s.pattern=k;s.joined=false;s.deformType='none';if(k==='lines'){s.lineMorph=25;s.style='outline'}if(k==='pcbfill'){s.style='outline';s.gap=.8;s.round=30;s.detail=6;s.amplitude=55}sync();schedule()}
+$('styleReset').onclick=()=>preset(s.pattern);$('randomStyle').onclick=()=>{s.seed=Math.floor(Math.random()*1000000);const r=rng(s.seed);s.ratio=s.ratioY=Math.exp((r()-.5)*1.5);s.round=Math.round(r()*100);s.rotation=Math.round((r()-.5)*120);s.phase=Math.round(r()*360);s.detail=2+Math.floor(r()*7);s.amplitude=Math.round(r()*100);s.lineMorph=Math.round(r()*100);s.deform=Math.round(r()*100);s.deformType=['none','pinch','bulge','wave','twist'][Math.floor(r()*5)];s.sizeX=70+Math.round(r()*30);s.sizeY=70+Math.round(r()*30);s.variation=Math.round(r()*35);s.joined=false;sync();schedule()};
+$('measure').onchange=e=>set('measure',e.target.value);for(const k of ['linked','guides','linkRatio','mirror','joined','negative'])$(k).onchange=e=>set(k,e.target.checked);$('seed').onchange=e=>{if(e.target.value.trim()!=='')set('seed',Number(e.target.value));else sync()};$('dpi').onchange=e=>set('dpi',Number(e.target.value));$('deformType').onchange=e=>{s.deformType=e.target.value;sync();schedule()};$('random').onclick=()=>set('seed',Math.floor(Math.random()*1000000));$('modes').onclick=e=>{if(e.target.dataset.mode)set('mode',e.target.dataset.mode)};$('styles').onclick=e=>{if(e.target.dataset.style)set('style',e.target.dataset.style)};$('views').onclick=e=>{if(e.target.dataset.view&&!e.target.disabled){view=e.target.dataset.view;sync();schedule()}};function setAngle(v){angle=v===360?360:((v%360)+360)%360;$('angle').value=Math.round(angle);$('angleValue').textContent=Math.round(angle)+'°';queueBottle()}
+$('angle').oninput=e=>setAngle(Number(e.target.value));$('tilt').oninput=e=>{tilt=Number(e.target.value);$('tiltValue').textContent=tilt+'°';queueBottle()};$('showSeam').onclick=()=>setAngle(180);$('frontView').onclick=()=>setAngle(0);$('showCap').onchange=queueBottle;
+let drag=null;const wrapCanvas=$('bottle');wrapCanvas.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;drag={x:e.clientX,y:e.clientY,angle,id:e.pointerId};wrapCanvas.setPointerCapture(e.pointerId);wrapCanvas.classList.add('dragging')});wrapCanvas.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;setAngle(drag.angle-(e.clientX-drag.x)*360/Math.max(160,wrapCanvas.clientWidth*.55))});for(const event of ['pointerup','pointercancel','lostpointercapture'])wrapCanvas.addEventListener(event,()=>{drag=null;wrapCanvas.classList.remove('dragging')});
+function dims(p){let W=p.mode==='tile'?p.width:(p.measure==='diameter'?Math.PI*p.diameter:p.circumference),H=p.mode==='tile'?p.height:p.band;let mx=p.mode==='tile'?p.margin:p.seam/2,my=p.mode==='tile'?p.margin:p.endMargin;return {W,H,mx,my,w:W-2*mx,h:H-2*my}}
+function rng(seed){return ()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}}
+function classicGen(p){const d=dims(p);let shapes=[],n=0;const lineOnly=['truchet','lines'].includes(p.pattern),outline=lineOnly||p.style==='outline',st=outline?p.stroke:0;const push=(tag,attrs)=>{shapes.push(`<${tag} ${attrs}/>`);n++};const rect=(x,y,w,h,rx,ry)=>{if(w>0&&h>0)push('rect',`x="${fmt(x)}" y="${fmt(y)}" width="${fmt(w)}" height="${fmt(h)}" rx="${fmt(rx)}" ry="${fmt(ry)}"`)};const path=(v)=>push('path',`d="${v}"`);if(d.w<=0||d.h<=0)return {...d,shapes:[],n:0,outline,lineOnly,error:'Margins leave no engraving area.'};
+let C=p.cols,R=p.rows;if(['hex','brick'].includes(p.pattern)&&R%2)R++;const rx=p.repx,ry=p.repy,PW=d.w/rx,PH=d.h/ry;const random=rng(p.seed);const turns=Array.from({length:C*R},()=>random()<.5);const cw=PW/C,ch=PH/R;
+if(C*R*rx*ry>18000)return {...d,shapes:[],n:0,outline,lineOnly,error:'Too many cells. Reduce grid size or repeat count (18,000 cell limit).'};
+if(outline&&st>=Math.min(cw,ch))return {...d,shapes:[],n:0,outline,lineOnly,error:'Line width exceeds cell size.'};
+function weights(k){let a=Array.from({length:k},(_,i)=>p.ratio**Math.abs(i-(k-1)/2));let sum=a.reduce((u,v)=>u+v,0);return a.map(x=>x/sum)}
+function rotatedRect(x,y,w,h,kind){if(w<=0||h<=0)return;const a=p.rotation*Math.PI/180,ca=Math.abs(Math.cos(a)),sa=Math.abs(Math.sin(a));let f=Math.min(1,w/(w*ca+h*sa||1),h/(w*sa+h*ca||1));let W=w*f,H=h*f;const cx=x+w/2,cy=y+h/2;let before=shapes.length; if(kind==='diamond'){path(`M ${fmt(cx)} ${fmt(cy-H/2)} L ${fmt(cx+W/2)} ${fmt(cy)} ${fmt(cx)} ${fmt(cy+H/2)} ${fmt(cx-W/2)} ${fmt(cy)} Z`)}else if(kind==='petal'){let X=fmt(cx),Y=fmt(cy),l=fmt(cx-W/2),r=fmt(cx+W/2),t=fmt(cy-H/2),b=fmt(cy+H/2);path(`M ${X} ${Y} C ${l} ${t} ${r} ${t} ${X} ${Y} C ${r} ${t} ${r} ${b} ${X} ${Y} C ${r} ${b} ${l} ${b} ${X} ${Y} C ${l} ${b} ${l} ${t} ${X} ${Y} Z`)}else if(kind==='dots'||kind==='hex'){rect(cx-W/2,cy-H/2,W,H,W*p.round/200,H*p.round/200)}else{let r=Math.min(W,H)*p.round/200;rect(cx-W/2,cy-H/2,W,H,r,r)}if(p.rotation&&shapes.length>before)shapes[before]=shapes[before].replace('/>',` transform="rotate(${fmt(p.rotation)} ${fmt(cx)} ${fmt(cy)})"/>`)}
+const Xw=weights(C),Yw=weights(R);for(let j=0;j<ry;j++)for(let i=0;i<rx;i++){let ox=d.mx+i*PW,oy=d.my+j*PH;
+if(p.pattern==='lines'){for(let r=0;r<R;r++){let y=oy+(r+.5)*ch,A=(ch-st)*(.12+.38*(p.amplitude/100)),q=`M ${fmt(ox)} ${fmt(y)}`;const m=p.lineMorph/100;const waveVal=t=>{const q=t*Math.PI*2;const sine=Math.sin(q),tri=Math.asin(Math.sin(q))*2/Math.PI,square=Math.tanh(3*Math.sin(q));return m<.5?sine*(1-m*2)+tri*(m*2):tri*(1-(m-.5)*2)+square*((m-.5)*2)};for(let c=0;c<C;c++){let x=ox+c*cw;for(let s2=1;s2<=4;s2++){let t1=s2/4,ta=t1-1/6,tb=t1-1/12;const YA=y+A*waveVal((c+ta)*Math.max(1,p.detail)/3+p.phase/360),YB=y+A*waveVal((c+tb)*Math.max(1,p.detail)/3+p.phase/360),Y1=y+A*waveVal((c+t1)*Math.max(1,p.detail)/3+p.phase/360);q+=` C ${fmt(x+cw*ta)} ${fmt(YA)} ${fmt(x+cw*tb)} ${fmt(YB)} ${fmt(x+cw*t1)} ${fmt(Y1)}`;}}path(q)}continue}
+let yy=oy;for(let r=0;r<R;r++){let hh=p.pattern==='warp'?Yw[r]*PH:ch;let xx=ox;for(let c=0;c<C;c++){let ww=p.pattern==='warp'?Xw[c]*PW:cw;if(p.pattern==='truchet'){let x=xx,y=yy,X=x+ww,Y=y+hh,m=x+ww/2,k=y+hh/2;let arc=(a,b,c,d,sw)=>path(`M ${fmt(a)} ${fmt(b)} A ${fmt(ww/2)} ${fmt(hh/2)} 0 0 ${sw} ${fmt(c)} ${fmt(d)}`);if(turns[r*C+c]){arc(m,y,x,k,1);arc(X,k,m,Y,1)}else{arc(m,y,X,k,0);arc(x,k,m,Y,0)}}else if(['hex','brick'].includes(p.pattern)&&r%2){let x=xx+ww/2;let seg=Math.min(ww,ox+PW-x);if(p.pattern==='hex'){let w=Math.min(ww*.5,hh*.9)-p.gap-st;rotatedRect(xx+ww*.75-w/2,yy+(hh-w)/2,w,w,'hex');}else{let inset=(p.gap+st)/2;rotatedRect(x+inset,yy+inset,seg-2*inset,hh-2*inset,'brick');if(c===0)rotatedRect(ox+inset,yy+inset,ww/2-2*inset,hh-2*inset,'brick')}}else{let inset=(p.gap+st)/2;if(p.pattern==='hex'){let w=Math.min(ww*.5,hh*.9)-p.gap-st;rotatedRect(xx+ww*.25-w/2,yy+(hh-w)/2,w,w,'hex')}else rotatedRect(xx+inset,yy+inset,ww-2*inset,hh-2*inset,p.pattern)}xx+=ww}yy+=hh}}
+return {...d,shapes,n,outline,lineOnly,error:n?'':'Gap too large for the current cells.'}}
+// All motif geometry is emitted as physical-coordinate SVG, with no clipping masks.
+function gen(p){
+ if(p.joined&&joinedStyles.has(p.pattern))return classicGen({...p,ratio:1});
+ const d=dims(p),lineOnly=openStyles.has(p.pattern),outline=lineOnly||p.style==='outline',st=outline?p.stroke:0,shapes=[];
+ const fail=error=>({...d,shapes:[],n:0,outline,lineOnly,error});
+ if(d.w<=0||d.h<=0)return fail('Margins leave no engraving area.');
+ const C=p.cols,R=p.rows,PW=d.w/p.repx,PH=d.h/p.repy,complexity=p.detail||5;
+ const estimatedVertices=({topo:80*complexity,voronoi:12*complexity,rosette:16*complexity,knot:202,lines:18*complexity,pcbfill:120*complexity})[p.pattern]||100;
+ if(C*R*p.repx*p.repy*estimatedVertices>1500000||C*R*p.repx*p.repy>18000)return fail('Design exceeds geometry budget. Reduce detail, grid or repeats.');
+ const random=rng(p.seed),TAU=2*Math.PI,depth=p.amplitude/100,phase=p.phase*Math.PI/180;
+ function weights(k,ratio,focus){let center=(k-1)*(1+focus/100)/2;let a=Array.from({length:k},(_,i)=>ratio**Math.abs(i-center));let sum=a.reduce((a,b)=>a+b,0);return a.map(x=>x/sum)}
+ const X=weights(C,p.ratio,p.focusX),Y=weights(R,p.linkRatio?p.ratio:p.ratioY,p.focusY);
+ const polar=(a,r=1)=>[r*Math.cos(a),r*Math.sin(a)];
+ const radial=(n,f,start=0)=>Array.from({length:n},(_,i)=>polar(start+i*TAU/n,f(i,start+i*TAU/n)));
+ const samples=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n));
+ const poly=(n,rotation=-Math.PI/2)=>radial(n,()=>1,rotation);
+ const circle=(x=0,y=0,r=1)=>radial(48,()=>r).map(([a,b])=>[x+a,y+b]);
+ const rect=[[-1,-1],[1,-1],[1,1],[-1,1]];
+ // Rounded polygon corners use quadratic joins; open paths remain continuous.
+ function renderMotif(kind,c,r,rand){let paths=[];const add=(pts,closed=true,smooth=false)=>{if(pts.length>1)paths.push({pts,closed,smooth})};const line=pts=>add(pts,false);const n=complexity,a=depth;
+ switch(kind){
+ case 'warp':add(rect);break;
+ case 'dots':add(radial(64,(_,t)=>1/Math.pow(Math.abs(Math.cos(t))**(2+6*(1-p.round/100))+Math.abs(Math.sin(t))**(2+6*(1-p.round/100)),1/(2+6*(1-p.round/100)))));break;
+ case 'hex':add(circle());break;
+ case 'diamond':add([[0,-1],[1,0],[0,1],[-1,0]]);break;
+ case 'brick':add(rect);break;
+ case 'truchet':{let turn=rand()<.5;let arcs=turn?[[-1,-1,0,Math.PI/2],[1,1,Math.PI,1.5*Math.PI]]:[[1,-1,Math.PI/2,Math.PI],[-1,1,-Math.PI/2,0]];for(const [x,y,t,u] of arcs)line(samples(24,k=>[x+Math.cos(t+(u-t)*k),y+Math.sin(t+(u-t)*k)]));break;}
+ case 'lines':{const m=p.lineMorph/100;const f=t=>{const sine=Math.sin(t),tri=Math.asin(Math.sin(t))*2/Math.PI,square=Math.tanh(3*Math.sin(t));return m<.5?sine*(1-m*2)+tri*(m*2):tri*(1-(m-.5)*2)+square*((m-.5)*2)};line(samples(18*n,t=>[-1+2*t,f(t*TAU*n/3+phase)*(.15+.8*a)]));break;}
+ 
+ case 'petal':case 'rosette':{let lobes=kind==='petal'?4:Math.max(3,n);let pts=radial(Math.max(72,lobes*16),(_,t)=>.42+.58*(1-a*.6)*(.5+.5*Math.cos(lobes*t)),phase);add(pts);break;}
+ case 'honey':add(poly(6,0));break;
+ case 'triangle':add(poly(3,(r+c)%2?Math.PI/2:-Math.PI/2));break;
+ case 'star':case 'islamic':{let k=kind==='islamic'?8:Math.max(3,n);add(radial(k*2,i=>i%2?(.18+.67*(1-a)):1,-Math.PI/2));break;}
+ case 'cross':{let v=.18+.62*a;add([[-v,-1],[v,-1],[v,-v],[1,-v],[1,v],[v,v],[v,1],[-v,1],[-v,v],[-1,v],[-1,-v],[-v,-v]]);break;}
+ case 'rings':for(let i=1;i<=n;i++)add(circle(0,0,i/n));break;
+ case 'spiral':line(samples(n*48,t=>polar(t*TAU*n+phase,.04+.96*t)));break;
+ case 'scales':add([...samples(32,t=>[Math.cos(Math.PI*t),Math.sin(Math.PI*t)*(.4+.6*a)]),[-1,-.65],[0,-1],[1,-.65]]);break;
+ case 'leaf':{let f=.25+.7*a;add(samples(64,t=>[Math.cos(TAU*t),Math.sin(TAU*t)*f*(.65+.35*Math.abs(Math.sin(TAU*t)))]));line([[-1,0],[1,0]]);for(let i=1;i<=n;i++){let x=-.8+1.6*i/(n+1),xx=Math.min(.92,x+.22),y=f*Math.sqrt(1-xx*xx)*.8;line([[x,0],[xx,y]]);line([[x,0],[xx,-y]])}break;}
+ case 'maze':{let step=2/(n+1);for(let i=0;i<n;i++){let y=-1+step*(i+1);line([[-1,y],[i%2?.55:-.55,y],[i%2?.55:-.55,y+step*.5],[1,y+step*.5]])}break;}
+ case 'weave':for(let i=0;i<n;i++){let y=-1+2*(i+.5)/n;line((c+r)%2?[ [y,-1],[y,1] ]:[[-1,y],[1,y]])}break;
+ case 'sun':for(let i=0;i<n*2+4;i++){let t=i*TAU/(n*2+4);line([polar(t,.1+.65*a),polar(t)])}add(circle(0,0,.13));break;
+ case 'arc':for(let i=1;i<=n;i++){let rr=i/n;line(samples(32,t=>[rr*Math.cos(Math.PI*t),.72-1.65*rr*Math.sin(Math.PI*t)]))}break;
+ case 'topo':for(let i=1;i<=n;i++)add(radial(80,(_,t)=>i/n*(.72+.13*Math.sin(t*3+phase)+.13*a*Math.cos(t*5-phase))));break;
+ case 'checker':if((c+r)%2===0)add(rect);else add(radial(4,()=>.13));break;
+ case 'herring':{let w=.1+.35*a;for(let i=0;i<2;i++){let off=i?-.45:.45;add([[-1,off-w],[.65,off-w], [1,off+w],[-.65,off+w]].map(([x,y])=>(c+r)%2?[y,x]:[x,y]))}break;}
+ case 'voronoi':{let sites=Array.from({length:Math.max(3,n)},()=>[rand()*1.9-.95,rand()*1.9-.95]);for(let i=0;i<sites.length;i++){let q=rect.map(z=>[...z]),[sx,sy]=sites[i];for(let j=0;j<sites.length;j++){if(i===j||!q.length)continue;let [tx,ty]=sites[j],nx=tx-sx,ny=ty-sy,b=(tx*tx+ty*ty-sx*sx-sy*sy)/2;let out=[];for(let k=0;k<q.length;k++){let u=q[k],v=q[(k+1)%q.length],du=u[0]*nx+u[1]*ny-b,dv=v[0]*nx+v[1]*ny-b;if(du<=0)out.push(u);if((du<=0)!==(dv<=0)){let h=du/(du-dv);out.push([u[0]+(v[0]-u[0])*h,u[1]+(v[1]-u[1])*h])}}q=out;}let factor=.65+.33*(1-a);add(q.map(([x,y])=>[sx+(x-sx)*factor,sy+(y-sy)*factor]));}break;}
+ case 'knot':for(let i=0;i<2;i++)line(samples(100,t=>{let q=t*TAU;return [.88*Math.sin(2*q+i*Math.PI/2),.88*Math.sin(3*q+phase+i*Math.PI/2)]}));break;
+ case 'circuit':for(let i=0;i<n;i++){let x=-.85+1.7*(i+.5)/n,y=i%2?.8:-.8;line([[x,-y],[x,0],[x*.65,y*.55],[x*.65,y]]);add(circle(x*.65,y,.045+.035*a))}break;
+ case 'fan':for(let i=0;i<=n;i++){let t=Math.PI+(i/n)*Math.PI;line([[0,.8],[Math.cos(t),.8+1.7*Math.sin(t)]])}line(samples(40,t=>[Math.cos(Math.PI*t),.8-1.7*Math.sin(Math.PI*t)]));break;
+ case 'squircle':{let exponent=.5+5.5*a;add(radial(96,(_,t)=>1/(Math.abs(Math.cos(t))**exponent+Math.abs(Math.sin(t))**exponent)**(1/exponent)));break;}
+ case 'ripple':for(let i=1;i<=n;i++){let f=i/n;add([[0,-f],[f,0],[0,f],[-f,0]])}break;
+ case 'flame':add(samples(80,t=>{let q=t*TAU;return [Math.sin(q)*(.52+.45*Math.sin(q/2))*(.55+.45*a)+.18*Math.cos(q*2+phase),Math.cos(q)]}));break;
+ }
+ return paths;}
+ // Transform every motif into a bounded physical cell. Seeded random variation is repeatable.
+ function deformPoint(x,y){const s2=p.deform/100;if(!s2||p.deformType==='none')return [x,y];
+  if(p.deformType==='pinch')return [x,y*(1-s2*(1-Math.min(1,x*x)))];
+  if(p.deformType==='bulge')return [x,y*(1+s2*(1-Math.min(1,x*x))*0.85)];
+  if(p.deformType==='wave')return [x,y+Math.sin((x+1)*Math.PI*2+phase)*0.45*s2];
+  if(p.deformType==='twist')return [x+0.45*s2*y,y-0.18*s2*x];
+  return [x,y];
+ }
+ function emitMotif(kind,c,r,cx,cy,ww,hh,rand){
+    const availX=ww-p.gap-st,availY=hh-Math.max(0,p.gap+p.gapY)-st;if(availX<=.0005||availY<=.0005)return;
+    const keep=rand(),v=rand();if(keep>p.coverage/100)return;
+    const edge=Math.max(Math.abs(2*c/Math.max(1,C-1)-1),Math.abs(2*r/Math.max(1,R-1)-1));
+    const grad=1-Math.abs(p.gradient)/100*.9*(p.gradient>=0?1-edge:edge);
+    let sizeFactor=(1-v*p.variation/100*.85)*grad, w=availX*p.sizeX/100*sizeFactor,h=availY*p.sizeY/100*sizeFactor;
+    if(['honey','triangle'].includes(kind)){
+      const cellW=availX,cellH=availY;
+      if(kind==='honey'){const maxW=Math.min(cellW,cellH*Math.sqrt(3)/2);w=maxW;h=2*maxW/Math.sqrt(3)}
+      if(kind==='triangle'){const side=Math.min(cellW,cellH*2/Math.sqrt(3));w=side;h=side*Math.sqrt(3)/2}
+    }
+    if(kind==='hex'){w=h=Math.min(w,h)}
+    const jx=(rand()-.5)*Math.max(0,availX-w)*p.jitter/100,jy=(rand()-.5)*Math.max(0,availY-h)*p.jitter/100;
+    const cx2=cx+jx,cy2=cy+jy;
+    let rot=(p.rotation+((r+c)%2?p.twist:0))*Math.PI/180+(['lines','topo','rosette','knot','pcbfill'].includes(kind)?0:phase);
+    const ca=Math.cos(rot),sa=Math.sin(rot),sh=Math.tan(p.skew*Math.PI/180),fit=Math.min(1,w/(Math.abs(w*ca)+Math.abs(h*(sh*ca-sa))||1),h/(Math.abs(w*sa)+Math.abs(h*(sh*sa+ca))||1));
+    const flip=p.mirror&&(r+c)%2?-1:1;
+    const transform=([x,y])=>{let q=deformPoint(x,y);return [cx2+fit*(q[0]*w/2*ca*flip+q[1]*h/2*(sh*ca-sa)),cy2+fit*(q[0]*w/2*sa*flip+q[1]*h/2*(sh*sa+ca))]};
+    if(['warp','brick'].includes(kind)&&!p.skew){let W=w*fit,H=h*fit,rad=Math.min(W,H)*p.round/200;shapes.push(`<rect x="${fmt(cx2-W/2)}" y="${fmt(cy2-H/2)}" width="${fmt(W)}" height="${fmt(H)}" rx="${fmt(rad)}" ry="${fmt(rad)}"${rot?` transform="rotate(${fmt(rot*180/Math.PI)} ${fmt(cx2)} ${fmt(cy2)})"`:''}/>`);return;}
+    const pp=renderMotif(kind,c,r,rand);let extent=Math.max(1,...pp.flatMap(m=>m.pts.flatMap(v=>v.map(Math.abs))));
+    for(const motif of pp){let pts=motif.pts.map(([x,y])=>transform([x/extent,y/extent])),closed=motif.closed;if(pts.some(a=>a.some(v=>!Number.isFinite(v))))continue;
+      const xy=([x,y])=>`${fmt(x)} ${fmt(y)}`;let q='';
+      let rounded=closed&&['warp','brick','diamond','triangle','honey','star','islamic','cross','checker','herring','ripple','voronoi','squircle'].includes(kind)&&p.round>0;
+      if(rounded){let rr=Math.min(w,h)*fit*p.round/200,prev=[],next=[];for(let z=0;z<pts.length;z++){let v=pts[z],a=pts[(z+pts.length-1)%pts.length],b=pts[(z+1)%pts.length],da=Math.hypot(v[0]-a[0],v[1]-a[1]),db=Math.hypot(v[0]-b[0],v[1]-b[1]),k=Math.min(rr,da/2,db/2);prev.push(da?[v[0]+(a[0]-v[0])*k/da,v[1]+(a[1]-v[1])*k/da]:v);next.push(db?[v[0]+(b[0]-v[0])*k/db,v[1]+(b[1]-v[1])*k/db]:v);}q='M '+xy(prev[0]);for(let z=0;z<pts.length;z++)q+=(z?' L '+xy(prev[z]):'')+' Q '+xy(pts[z])+' '+xy(next[z]);q+=' Z';}
+      else q='M '+pts.map(xy).join(' L ')+(closed?' Z':'');
+      shapes.push(`<path d="${q}"/>`);
+    }
+ }
+ function genCircuitFill(){
+   const outline=true,lineOnly=true,sh=[];
+   const gx=Math.max(3,p.cols),gy=Math.max(3,p.linked?p.cols:p.rows),sx=d.w/(gx+1),sy=d.h/(gy+1),rand=rng(p.seed),pad=.35+.45*(p.amplitude/100),branch=.35+.5*(p.detail/12),mx=d.mx,my=d.my;
+   for(let y=0;y<gy;y++)for(let x=0;x<gx;x++){
+     const px=mx+sx*(x+1),py=my+sy*(y+1); let segs=[];
+     if(x<gx-1 && rand()<branch)segs.push([px,py,mx+sx*(x+2),py]);
+     if(y<gy-1 && rand()<branch)segs.push([px,py,px,my+sy*(y+2)]);
+     for(const [x1,y1,x2,y2] of segs)sh.push(`<path d="M ${fmt(x1)} ${fmt(y1)} L ${fmt(x2)} ${fmt(y2)}"/>`);
+     if(rand()<0.24+.18*(p.detail/12)){const rr=Math.min(sx,sy)*(.08+.18*pad);sh.push(`<circle cx="${fmt(px)}" cy="${fmt(py)}" r="${fmt(rr)}"/>`)}
+   }
+   return {...d,shapes:sh,n:sh.length,outline,lineOnly,error:sh.length?'':'No visible motifs. Increase detail or reduce margins.'};
+ }
+ if(p.pattern==='pcbfill')return genCircuitFill();
+ for(let j=0;j<p.repy;j++)for(let i=0;i<p.repx;i++){
+  const ox0=d.mx+i*PW,oy0=d.my+j*PH,rand=rng(p.seed+1+j*97+i*131);
+  if(p.pattern==='brick'){
+    const bw=PW/C,bh=PH/R;
+    for(let r=0;r<R;r++){
+      const cy=oy0+(r+.5)*bh,odd=r%2;
+      if(odd){
+        for(let c=0;c<=C;c++){
+          const x=ox0+(c-.5)*bw,left=Math.max(ox0,x),right=Math.min(ox0+PW,x+bw);
+          if(right-left>.001)emitMotif('brick',c,r,(left+right)/2,cy,right-left,bh,rand);
+        }
+      }else{
+        for(let c=0;c<C;c++)emitMotif('brick',c,r,ox0+c*bw+bw/2,cy,bw,bh,rand);
+      }
+    }
+    continue;
+  }
+  if(['honey','triangle'].includes(p.pattern)){
+    const cellW=Math.min(PW/(C+.5),PH/((R-.25)*Math.sqrt(3)/2));
+    const cellH=cellW*Math.sqrt(3)/2,stepY=cellH,startY=oy0+(PH-(R*cellH))/2;
+    for(let r=0;r<R;r++){
+      const shift=(r%2?cellW/2:0),startX=ox0+(PW-(C*cellW+cellW/2))/2+shift;
+      for(let c=0;c<C;c++){
+        const cx=startX+c*cellW+cellW/2,cy=startY+r*stepY+cellH/2;
+        if(cx-cellW/2<ox0-.001||cx+cellW/2>ox0+PW+.001)continue;
+        emitMotif(p.pattern,c,r,cx,cy,cellW,cellH,rand);
+      }
+    }
+    continue;
+  }
+  let oy=oy0;
+  for(let r=0;r<R;r++){let hh=Y[r]*PH,ox=ox0;
+    for(let c=0;c<C;c++){let ww=X[c]*PW; emitMotif(p.pattern,c,r,ox+ww/2,oy+hh/2,ww,hh,rand); ox+=ww;}
+    oy+=hh;
+  }
+ }
+ if(!shapes.length)return fail('No visible motifs. Reduce spacing, stroke width or warp strength.');
+ return {...d,shapes,n:shapes.length,outline,lineOnly,error:''};
+}
+
+function artwork(g,p){return `<g fill="${g.outline?'none':'#000000'}" stroke="${g.outline?'#000000':'none'}"${g.outline?` stroke-width="${fmt(p.stroke)}" stroke-linecap="${g.lineOnly?'butt':'round'}" stroke-linejoin="round"`:''}>${g.shapes.join('')}</g>`}
+function svgString(g,p,white=false){return `<svg xmlns="${NS}" width="${fmt(g.W)}mm" height="${fmt(g.H)}mm" viewBox="0 0 ${fmt(g.W)} ${fmt(g.H)}"><title>EtchSlop ${names[p.pattern]}</title>${white?`<rect width="${fmt(g.W)}" height="${fmt(g.H)}" fill="white"/>`:''}${artwork(g,p)}</svg>`}
+for(const [k,name] of Object.entries(names)){let b=document.createElement('button');b.className='pattern';b.dataset.pattern=k;let p={...defaults,...styleDefaults(k),pattern:k,width:50,height:32,margin:1,cols:k==='warp'?7:3,rows:k==='warp'?5:2,gap:.8,stroke:.35};let g=gen(p);b.innerHTML=`<svg viewBox="0 0 50 32" aria-hidden="true">${artwork(g,p)}</svg><span>${name}</span>`;b.onclick=()=>{if(s.pattern!==k)preset(k)};$('patterns').append(b)}
+function sync(){for(const k of Object.keys(numericLimits)){let el=$('f-'+k);if(el){el.value=Number(s[k].toFixed(4));let o=$('o-'+k);if(o)o.textContent=(k==='ratio'?s[k].toFixed(2):mm(s[k]))+el.dataset.suffix}}for(const k of ['linked','guides','linkRatio','mirror','joined','negative'])$(k).checked=s[k];$('seed').value=s.seed;$('dpi').value=s.dpi;$('measure').value=s.measure;$('deformType').value=s.deformType;for(const [selector,key] of [['#modes button','mode'],['#styles button','style'],['#patterns button','pattern']])document.querySelectorAll(selector).forEach(b=>{let on=b.dataset[key]===s[key];b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)});document.querySelectorAll('#views button').forEach(b=>{b.classList.toggle('active',b.dataset.view===view);b.setAttribute('aria-pressed',b.dataset.view===view)});let cyl=s.mode==='cylinder',line=openStyles.has(s.pattern);$('tileFields').hidden=cyl;$('cylFields').hidden=!cyl;for(const [k,hide] of [['margin',cyl],['endMargin',!cyl],['diameter',s.measure!=='diameter'],['circumference',s.measure!=='circumference'],['stroke',false]])document.querySelector(`[data-field="${k}"]`).hidden=hide;$('f-rows').disabled=s.linked;$('f-ratioY').disabled=s.linkRatio;$('joinedLabel').hidden=!joinedStyles.has(s.pattern);$('joinedHint').textContent=s.joined&&joinedStyles.has(s.pattern)?'Classic layout uses grid, repeat, seed and supported basic controls; advanced motif controls are locked. Turn off to customize all geometry.':'';for(const k of ['ratio','ratioY','focusX','focusY','sizeX','sizeY','gapY','twist','jitter','variation','phase','detail','amplitude','rotation','round','gap','lineMorph','deform'])$('f-'+k).disabled=(k==='ratioY'&&s.linkRatio)||(s.joined&&joinedStyles.has(s.pattern)&&!(['gap','round','rotation'].includes(k)&&['brick','hex'].includes(s.pattern)));$('deformType').disabled=s.joined&&joinedStyles.has(s.pattern);$('reverseRatio').disabled=$('uniformRatio').disabled=s.joined&&joinedStyles.has(s.pattern);$('mirror').disabled=s.joined&&joinedStyles.has(s.pattern);const classic=s.joined&&joinedStyles.has(s.pattern);for(const k of ['stagger','gradient','coverage','skew'])$('f-'+k).disabled=classic;for(const [k,applicable] of [['detail',detailStyles.has(s.pattern)],['amplitude',amplitudeStyles.has(s.pattern)],['lineMorph',s.pattern==='lines'],['deform',s.deformType!=='none'],['round',roundStyles.has(s.pattern)],['stroke',line||s.style==='outline']]){let input=$('f-'+k);input.disabled=input.disabled||!applicable; if(k==='stroke')input.disabled=!applicable;input.closest('.field').title=applicable?'':'Not applicable to the selected geometry / engraving style';} $('f-jitter').closest('.field').title='Position jitter uses available space; shrink motif width/height or add size variation to allow more movement.';$('deformType').closest('.field').title='Choose an overall deformation applied after motif generation.';$('linkRatio').disabled=s.joined&&joinedStyles.has(s.pattern);$('sheet').classList.toggle('negative',s.negative);document.querySelectorAll('#styles button').forEach(b=>{b.disabled=line;if(line){b.classList.toggle('active',b.dataset.style==='outline');b.setAttribute('aria-pressed',b.dataset.style==='outline')}});$('viewBottle').disabled=!cyl;$('patternHint').textContent=(hints[s.pattern]||'Adjust the shared grid, warp, motif size, rotation, variation and style-specific shape parameters.')+(line?' Open paths use line engraving.':'')+(s.deformType!=='none'?' Deform strength now affects the selected deform type.':'');const d=dims(s);$('dimHint').textContent=cyl?`Full wrap: ${mm(d.W)} × ${mm(d.H)} mm · diameter ${mm(d.W/Math.PI)} mm`:'Enter the actual tile dimensions; artwork stays inside the edge margin.';$('title').textContent=names[s.pattern];$('subtitle').textContent=cyl?'Cylindrical workpiece · unwrapped geometry':'Flat workpiece · live geometry';$('sheet').style.display=view==='flat'?'flex':'none';$('bottle').style.display=view==='bottle'?'block':'none';$('bottleControls').style.display=view==='bottle'?'flex':'none';$('corner').textContent=view==='flat'?'01 / Actual-size artwork':'02 / Cylindrical preview';}
+function fit(){if(!geometry||view!=='flat')return;let d=geometry,w=$('work');let cs=getComputedStyle(w);let aw=w.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ah=w.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);let scale=Math.min(aw/d.W,ah/d.H);$('sheet').style.width=Math.max(1,d.W*scale)+'px';$('sheet').style.height=Math.max(1,d.H*scale)+'px'}
+function schedule(){if(!renderPending){renderPending=true;requestAnimationFrame(()=>{renderPending=false;render()})}}
+function render(){geometry=gen(s);let g=geometry;let vb=`0 0 ${fmt(g.W)} ${fmt(g.H)}`;$('preview').setAttribute('viewBox',vb);$('preview').innerHTML=artwork(g,s);$('guide').setAttribute('viewBox',vb);$('guide').innerHTML=s.guides&&g.w>0&&g.h>0?`<rect x="${fmt(g.mx)}" y="${fmt(g.my)}" width="${fmt(g.w)}" height="${fmt(g.h)}"/>`:'';$('sizeX').textContent=mm(g.W)+' mm';$('sizeY').textContent=mm(g.H)+' mm';$('surface').textContent=`${mm(g.W)} × ${mm(g.H)} mm`;$('art').textContent=`${mm(Math.max(0,g.w))} × ${mm(Math.max(0,g.h))} mm`;$('count').textContent=g.n.toLocaleString();$('status').textContent=g.error||'Ready · local only';for(const id of ['svg','svgTop','png'])$(id).disabled=!!g.error;fit();try{localStorage.setItem('etchslop-v1',JSON.stringify(s))}catch(e){}if(view==='bottle')makeTexture(g)}
+function imageFromSvg(str){return new Promise((resolve,reject)=>{let url=URL.createObjectURL(new Blob([str],{type:'image/svg+xml'})),img=new Image();img.onload=()=>{URL.revokeObjectURL(url);resolve(img)};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('SVG rasterization failed'))};img.src=url})}
+// Rasterize only the vector artwork to a transparent coverage mask. Exports are unchanged.
+async function makeTexture(g){
+ const version=++textureVersion; texture=null;
+ if(g.error){queueBottle();return;}
+ try{
+   const maxDim=Math.max(g.W,g.H),tw=Math.max(128,Math.round(2400*g.W/maxDim)),th=Math.max(128,Math.round(2400*g.H/maxDim));
+   const str=svgString(g,s).replace(/width="[\d.]+mm" height="[\d.]+mm"/,`width="${tw}" height="${th}" preserveAspectRatio="none"`);
+   const im=await imageFromSvg(str);if(version!==textureVersion||view!=='bottle'||geometry!==g)return;
+   const c=document.createElement('canvas');c.width=tw;c.height=th;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0,tw,th);
+   const rgba=ctx.getImageData(0,0,tw,th).data,alpha=new Uint8Array(tw*th);for(let i=0;i<alpha.length;i++)alpha[i]=rgba[i*4+3];
+   texture={alpha,w:tw,h:th,g};queueBottle();
+ }catch(e){if(version===textureVersion&&view==='bottle'){queueBottle();notify(e.message)}}
+}
+function queueBottle(){if(view==='bottle'&&!wrapPending){wrapPending=true;requestAnimationFrame(()=>{wrapPending=false;drawBottle()})}}
+// Orthographic projection of a true circular cylinder: x=R*sin(theta),
+// y=vertical*cos(tilt)+R*cos(theta)*sin(tilt). Inverse-project each screen pixel
+// onto the visible half of the cylinder, then sample periodic artwork UVs.
+function drawBottle(){
+ if(view!=='bottle'||!geometry)return;
+ const c=$('bottle'),g=geometry,cssW=c.clientWidth,cssH=c.clientHeight;if(!cssW||!cssH)return;
+ const dpr=Math.min(window.devicePixelRatio||1,2,1600/Math.max(cssW,cssH)),W=Math.max(1,Math.round(cssW*dpr)),H=Math.max(1,Math.round(cssH*dpr));
+ if(c.width!==W||c.height!==H){c.width=W;c.height=H}const ctx=c.getContext('2d');ctx.clearRect(0,0,W,H);
+ const cx=W/2,diam=g.W/Math.PI,rad=tilt*Math.PI/180,cosT=Math.cos(rad),sinT=Math.sin(rad),cap=$('showCap').checked;
+ const capHeight=cap?diam*.18:0,capRadius=diam*.32,availableH=H*.79;
+ const scale=Math.min(W*.77/diam,availableH/(g.H*cosT+diam*sinT+capHeight*cosT+capRadius*sinT));
+ const R=diam*scale/2,bh=g.H*scale*cosT,ell=R*sinT,capH=capHeight*scale*cosT,capR=capRadius*scale,capEll=capR*sinT;
+ const topExtra=cap?Math.max(ell,capH+capEll):ell,total=topExtra+bh+ell,y=(H-total)/2+topExtra-H*.012;
+ const dark=s.negative,base=dark?[44,50,48]:[216,225,210],ink=dark?[231,234,218]:[20,24,21];
+ const ellipse=(x,y,rx,ry,fill)=>{if(rx<=0||ry<=0)return;ctx.fillStyle=fill;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill()};
+ ellipse(cx,y+bh+ell+9*dpr,R*1.12,Math.max(3*dpr,ell*.45),'rgba(0,0,0,.27)');
+ ellipse(cx,y,R,ell,dark?'#505953':'#aebcab');
+ // Build the visible body as an antialiased raster without overlapping strips.
+ const x0=Math.max(0,Math.floor(cx-R)),x1=Math.min(W,Math.ceil(cx+R)),y0=Math.max(0,Math.floor(y)),y1=Math.min(H,Math.ceil(y+bh+ell));
+ const ww=x1-x0,hh=y1-y0;
+ if(ww>0&&hh>0&&bh>0){
+   const layer=ctx.createImageData(ww,hh),pixels=layer.data,t=texture&&texture.g===g?texture:null;
+   for(let ix=0;ix<ww;ix++){
+     const x=x0+ix,coverage=clamp(Math.min(x+1,cx+R)-Math.max(x,cx-R),0,1);if(!coverage)continue;
+     const px=clamp((x+.5-cx)/R,-1,1),theta=Math.asin(px),front=Math.sqrt(Math.max(0,1-px*px)),yt=y+ell*front,yb=yt+bh;
+     const u=((.5+angle/360+theta/(2*Math.PI))%1+1)%1;
+     const light=.69+.31*Math.max(0,Math.cos(theta+.35)),spec=.10*Math.exp(-Math.pow((px+.25)/.22,2));
+     let xa=0,xb=0,fx=0;if(t){const sx=u*t.w-.5,xi=Math.floor(sx);xa=(xi+t.w)%t.w;xb=(xa+1)%t.w;fx=sx-xi;}
+     const start=Math.max(0,Math.floor(yt)-y0),end=Math.min(hh,Math.ceil(yb)-y0);
+     for(let iy=start;iy<end;iy++){
+       const yy=y0+iy,edge=clamp(Math.min(yy+1,yb)-Math.max(yy,yt),0,1);if(!edge)continue;
+       let a=0;if(t){const sy=clamp((yy+.5-yt)/bh*t.h-.5,0,t.h-1),ya=Math.floor(sy),yb2=Math.min(t.h-1,ya+1),fy=sy-ya;
+         const p0=t.alpha[ya*t.w+xa]*(1-fx)+t.alpha[ya*t.w+xb]*fx,p1=t.alpha[yb2*t.w+xa]*(1-fx)+t.alpha[yb2*t.w+xb]*fx;a=(p0+(p1-p0)*fy)/255;}
+       const i=(iy*ww+ix)*4;for(let k=0;k<3;k++)pixels[i+k]=clamp((base[k]+(ink[k]-base[k])*a)*light+255*spec*(1-a),0,255);pixels[i+3]=255*edge*coverage;
+     }
+   }
+   // putImageData ignores compositing; use a temporary layer so the lid and edge AA blend.
+   const body=document.createElement('canvas');body.width=ww;body.height=hh;body.getContext('2d').putImageData(layer,0,0);ctx.drawImage(body,x0,y0);
+ }
+ if(cap){const shade=ctx.createLinearGradient(cx-capR,0,cx+capR,0);shade.addColorStop(0,'#303a35');shade.addColorStop(.37,'#69756a');shade.addColorStop(1,'#333e35');ellipse(cx,y,capR,capEll,shade);ctx.fillStyle=shade;ctx.fillRect(cx-capR,y-capH,capR*2,capH);ellipse(cx,y-capH,capR,capEll,'#798779');}
+ ctx.fillStyle='#bdc8b7';ctx.font=`${Math.max(11,12*dpr)}px system-ui`;ctx.textAlign='center';ctx.fillText(`${mm(diam)} mm Ø  ·  ${mm(g.H)} mm band`,cx,Math.min(H-5*dpr,y+bh+ell+30*dpr));
+ if(g.error||!texture){ctx.fillStyle='#bbdd93';ctx.fillText(g.error||'Updating wrap…',cx,Math.max(14*dpr,Math.min(H-10*dpr,y-topExtra-10*dpr)));}
+}
+function notify(msg){$('toast').textContent=msg;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',3600)}
+function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+const filename=()=>`etchslop-${s.pattern}-${s.mode}`;function exportSVG(){let g=gen(s);if(g.error)return notify(g.error);download(new Blob([svgString(g,s)],{type:'image/svg+xml'}),filename()+'.svg');notify(`SVG exported · ${mm(g.W)} × ${mm(g.H)} mm`)}
+// Insert pHYs chunk with pixels per meter; browser PNG encoders otherwise commonly use 96 DPI.
+function crc32(bytes){let c=0xffffffff;for(const b of bytes){c^=b;for(let j=0;j<8;j++)c=(c>>>1)^((c&1)?0xedb88320:0)}return (c^0xffffffff)>>>0}
+async function withDpi(blob,dpi){let u=new Uint8Array(await blob.arrayBuffer()),chunks=[u.slice(0,8)],p=8,ppm=Math.round(dpi/0.0254),chunk=new Uint8Array(21),v=new DataView(chunk.buffer);v.setUint32(0,9);chunk.set([112,72,89,115],4);v.setUint32(8,ppm);v.setUint32(12,ppm);chunk[16]=1;v.setUint32(17,crc32(chunk.slice(4,17)));while(p+12<=u.length){let size=new DataView(u.buffer,u.byteOffset+p,4).getUint32(0),type=String.fromCharCode(...u.slice(p+4,p+8)),end=p+12+size;if(type!=='pHYs')chunks.push(u.slice(p,end));if(type==='IHDR')chunks.push(chunk);p=end}return new Blob(chunks,{type:'image/png'})}
+async function exportPNG(){let p={...s},g=gen(p);if(g.error)return notify(g.error);let w=Math.round(g.W*p.dpi/25.4),h=Math.round(g.H*p.dpi/25.4);if(w*h>32000000||w>16000||h>16000)return notify('PNG exceeds 32 megapixels or 16,000 px per side. Lower DPI or use SVG.');try{let str=svgString(g,p,true).replace(/width="[\d.]+mm" height="[\d.]+mm"/,`width="${w}" height="${h}"`),im=await imageFromSvg(str),c=document.createElement('canvas');c.width=w;c.height=h;let ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,w,h);ctx.drawImage(im,0,0,w,h);let blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob)throw Error('PNG encoder failed');download(await withDpi(blob,p.dpi),`etchslop-${p.pattern}-${p.mode}-${p.dpi}dpi.png`);notify(`PNG exported · ${w} × ${h} px`)}catch(e){notify(e.message)}}
+$('svg').onclick=$('svgTop').onclick=exportSVG;$('png').onclick=exportPNG;$('save').onclick=()=>{download(new Blob([JSON.stringify({version:1,settings:s},null,2)],{type:'application/json'}),filename()+'.json');notify('Project saved')};$('load').onclick=()=>$('file').click();$('file').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{if(file.size>1000000)throw Error('Project file too large');let obj=JSON.parse(await file.text());if(obj.version!==1||!obj.settings||typeof obj.settings!=='object'||Array.isArray(obj.settings))throw Error('Not an EtchSlop v1 project');s=clean(obj.settings);view='flat';sync();schedule();notify('Project opened')}catch(err){notify(err.message)}e.target.value=''};$('reset').onclick=()=>{if(confirm('Reset all parameters to defaults?')){s={...defaults};view='flat';angle=0;$('angle').value=0;$('angleValue').textContent='0°';sync();schedule()}};$('help').onclick=()=>$('guideDialog').showModal();$('closeHelp').onclick=()=>$('guideDialog').close();new ResizeObserver(()=>{fit();queueBottle()}).observe($('work'));sync();schedule();
+</script></body></html>
